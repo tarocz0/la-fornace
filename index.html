@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="La Fornace - Ristorante e pizzeria italiana. Tradizione, qualità e passione.">
+<title>La Fornace | Ristorante & Pizzeria</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green: #183c32;
+  --dark: #14251f;
+  --cream: #f7f3e9;
+  --gold: #c69b62;
+  --text: #333b34;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+}
+a { text-decoration: none; color: inherit; }
+button { font: inherit; cursor: pointer; }
+
+header {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+  padding: 25px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  border-bottom: 1px solid #ffffff35;
+}
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  letter-spacing: 3px;
+}
+.logo span { color: var(--gold); }
+nav { display: flex; gap: 30px; align-items: center; }
+nav a { font-size: 13px; letter-spacing: 1px; }
+nav a:hover { color: var(--gold); }
+.nav-button {
+  border: 1px solid var(--gold);
+  padding: 12px 19px;
+  color: white;
+}
+.menu-toggle { display: none; background: none; color: white; border: 0; font-size: 27px; }
+
+.hero {
+  min-height: 760px;
+  height: 100vh;
+  max-height: 950px;
+  display: flex;
+  align-items: center;
+  padding: 150px 10% 100px;
+  color: white;
+  background:
+    linear-gradient(90deg, #101c17ed 0%, #101c17a8 50%, #101c1740 100%),
+    url('https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=2000&q=85') center/cover;
+}
+.hero-content { max-width: 720px; }
+.eyebrow {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+h1, h2, h3 { font-family: 'Playfair Display', serif; }
+h1 { font-size: clamp(48px, 7vw, 88px); line-height: 1.08; font-weight: 500; }
+h1 span { color: var(--gold); }
+.hero p { margin: 25px 0 35px; line-height: 1.8; max-width: 520px; color: #e6e2d9; }
+.btn {
+  display: inline-block;
+  padding: 16px 27px;
+  background: var(--gold);
+  color: #17241d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  transition: .3s;
+}
+.btn:hover { background: white; transform: translateY(-3px); }
+.btn-outline {
+  background: transparent;
+  border: 1px solid #ffffff80;
+  color: white;
+  margin-left: 10px;
+}
+.btn-outline:hover { color: var(--dark); }
+
+section { padding: 100px 9%; }
+.section-heading { text-align: center; margin-bottom: 55px; }
+.section-heading .eyebrow { color: #9c784a; }
+.section-heading h2 { font-size: clamp(35px, 5vw, 52px); color: var(--green); }
+.section-heading p { max-width: 550px; margin: 15px auto 0; line-height: 1.8; color: #777; }
+
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 75px;
+}
+.story img {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+}
+.story h2 { color: var(--green); font-size: 48px; margin-bottom: 22px; }
+.story p { line-height: 1.9; margin-bottom: 20px; color: #666; }
+.story .eyebrow { color: #9c784a; }
+
+.menu-section { background: #eae5d9; }
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  max-width: 950px;
+  margin: auto;
+}
+.menu-card {
+  background: var(--cream);
+  padding: 32px;
+  border-top: 3px solid var(--gold);
+}
+.menu-card h3 { color: var(--green); font-size: 27px; margin-bottom: 20px; }
+.dish {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid #ddd6c9;
+  padding: 15px 0;
+}
+.dish:last-child { border: 0; }
+.dish strong { color: var(--green); white-space: nowrap; }
+.dish p { font-size: 13px; color: #888; margin-top: 5px; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 15px;
+}
+.gallery img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  transition: .4s;
+}
+.gallery img:hover { transform: scale(1.02); }
+
+.booking {
+  text-align: center;
+  color: white;
+  background: linear-gradient(#14251fe8, #14251fe8),
+  url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=85') center/cover;
+}
+.booking h2 { font-size: clamp(38px, 5vw, 58px); margin-bottom: 20px; }
+.booking p { color: #ddd; margin: 0 auto 30px; max-width: 550px; line-height: 1.8; }
+
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+.contact h2 { color: var(--green); font-size: 42px; margin-bottom: 25px; }
+.contact p { line-height: 2; color: #777; }
+.contact-info { margin-bottom: 22px; }
+.contact-info strong { display: block; color: var(--green); }
+
+footer {
+  padding: 35px 8%;
+  background: var(--dark);
+  color: #ddd;
+  text-align: center;
+}
+footer .logo { margin-bottom: 12px; }
+footer p { font-size: 12px; color: #aaa; }
+
+@media(max-width: 800px) {
+  header { padding: 20px 6%; }
+  .menu-toggle { display: block; }
+  nav {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    right: 0;
+    background: var(--dark);
+    padding: 25px;
+    flex-direction: column;
+  }
+  nav.active { display: flex; }
+  .hero { min-height: 700px; padding: 130px 7% 80px; }
+  section { padding: 75px 7%; }
+  .story, .contact { grid-template-columns: 1fr; gap: 35px; }
+  .story img { height: 350px; }
+  .menu-grid { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: 1fr 1fr; }
+  .gallery img { height: 190px; }
+  .gallery img:first-child { grid-column: span 2; }
+}
+@media(max-width: 430px) {
+  .hero .btn { display: block; width: fit-content; margin: 10px 0; }
+  .gallery { grid-template-columns: 1fr; }
+  .gallery img:first-child { grid-column: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="#home">LA <span>FORNACE</span></a>
+  <button class="menu-toggle" onclick="document.querySelector('nav').classList.toggle('active')" aria-label="Apri menu">☰</button>
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#storia">LA NOSTRA STORIA</a>
+    <a href="#menu">MENU</a>
+    <a href="#galleria">GALLERIA</a>
+    <a href="#contatti">CONTATTI</a>
+    <a class="nav-button" href="#prenota">PRENOTA</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">RISTORANTE · PIZZERIA · TRADIZIONE</div>
+    <h1>Il gusto della <span>tradizione.</span></h1>
+    <p>Ingredienti selezionati, passione per la cucina italiana e il piacere di stare insieme. Benvenuti a La Fornace.</p>
+    <a class="btn" href="#menu">SCOPRI IL MENU</a>
+    <a class="btn btn-outline" href="#prenota">PRENOTA UN TAVOLO</a>
+  </div>
+</section>
+
+<section class="story" id="storia">
+  <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=85" alt="Ambiente elegante di un ristorante">
+  <div>
+    <div class="eyebrow">LA NOSTRA FILOSOFIA</div>
+    <h2>La passione si sente, ad ogni morso.</h2>
+    <p>La Fornace nasce dall'amore per la cucina italiana, dalla cura dei dettagli e dal desiderio di offrire un'esperienza autentica.</p>
+    <p>Ogni ingrediente racconta una storia. Ogni piatto è un invito a riscoprire i sapori della tradizione.</p>
+    <a class="btn" href="#contatti">VIENI A TROVARCI</a>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="section-heading">
+    <div class="eyebrow">LE NOSTRE PROPOSTE</div>
+    <h2>Il nostro menu</h2>
+    <p>Una selezione di sapori italiani, preparati con cura e ingredienti scelti.</p>
+  </div>
+
+  <div class="menu-grid">
+    <div class="menu-card">
+      <h3>Le pizze</h3>
+      <div class="dish"><div>Margherita<p>Pomodoro, mozzarella, basilico</p></div><strong>8 €</strong></div>
+      <div class="dish"><div>Diavola<p>Pomodoro, mozzarella, salame piccante</p></div><strong>10 €</strong></div>
+      <div class="dish"><div>Quattro Formaggi<p>Selezione di formaggi</p></div><strong>11 €</strong></div>
+      <div class="dish"><div>La Fornace<p>Ingredienti speciali della casa</p></div><strong>13 €</strong></div>
+    </div>
+
+    <div class="menu-card">
+      <h3>Antipasti</h3>
+      <div class="dish"><div>Bruschette<p>Pane tostato e ingredienti freschi</p></div><strong>7 €</strong></div>
+      <div class="dish"><div>Tagliere italiano<p>Salumi e formaggi selezionati</p></div><strong>14 €</strong></div>
+      <div class="dish"><div>Caprese<p>Pomodoro, mozzarella e basilico</p></div><strong>9 €</strong></div>
+    </div>
+
+    <div class="menu-card">
+      <h3>Primi piatti</h3>
+      <div class="dish"><div>Carbonara<p>Guanciale, uova e pecorino</p></div><strong>13 €</strong></div>
+      <div class="dish"><div>Lasagna<p>Tradizionale al forno</p></div><strong>12 €</strong></div>
+      <div class="dish"><div>Tagliatelle al ragù<p>Ragù della tradizione</p></div><strong>13 €</strong></div>
+    </div>
+
+    <div class="menu-card">
+      <h3>I dolci</h3>
+      <div class="dish"><div>Tiramisù<p>Preparato secondo tradizione</p></div><strong>6 €</strong></div>
+      <div class="dish"><div>Panna cotta<p>Con salsa a scelta</p></div><strong>6 €</strong></div>
+      <div class="dish"><div>Cheesecake<p>Dolce del giorno</p></div><strong>7 €</strong></div>
+    </div>
+  </div>
+</section>
+
+<section id="galleria">
+  <div class="section-heading">
+    <div class="eyebrow">I NOSTRI SAPORI</div>
+    <h2>Un piacere da condividere</h2>
+    <p>La cucina, i dettagli e i momenti da vivere insieme.</p>
+  </div>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=900&q=85" alt="Pizza artigianale">
+    <img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=800&q=85" alt="Pizza italiana">
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=85" alt="Sala ristorante">
+  </div>
+</section>
+
+<section class="booking" id="prenota">
+  <div class="eyebrow">TI ASPETTIAMO</div>
+  <h2>Il tuo tavolo ti aspetta.</h2>
+  <p>Organizza la tua prossima serata da La Fornace. Contattaci per informazioni e prenotazioni.</p>
+  <a class="btn" href="https://wa.me/390000000000" target="_blank" rel="noopener">PRENOTA SU WHATSAPP</a>
+</section>
+
+<section id="contatti">
+  <div class="contact">
+    <div>
+      <div class="eyebrow">DOVE SIAMO</div>
+      <h2>Vieni a trovarci.</h2>
+      <div class="contact-info"><strong>Indirizzo</strong><p>Inserire indirizzo del ristorante</p></div>
+      <div class="contact-info"><strong>Telefono</strong><p>Inserire numero di telefono</p></div>
+      <div class="contact-info"><strong>Orari</strong><p>Inserire giorni e orari di apertura</p></div>
+    </div>
+    <div>
+      <div class="eyebrow">CONTATTI</div>
+      <h2>Restiamo in contatto.</h2>
+      <p>Per prenotazioni, informazioni e richieste speciali, contattaci tramite WhatsApp o sui nostri canali social.</p>
+      <br>
+      <a class="btn" href="#prenota">CONTATTACI</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="logo">LA <span>FORNACE</span></div>
+  <p>© 2026 LA FORNACE · PROGETTO DIMOSTRATIVO</p>
+</footer>
+
+</body>
+</html>
